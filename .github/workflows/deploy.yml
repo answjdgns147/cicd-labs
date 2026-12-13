@@ -12,6 +12,8 @@ permissions:
 env:
   AWS_REGION: ap-northeast-2
   ECR_REPO: cicd-labs
+  ECS_CLUSTER: cicd-cluster
+  ECS_SERVICE: cicd-flask-svc
 
 jobs:
   build-push:
@@ -61,3 +63,12 @@ jobs:
         run: |
           docker push $REGISTRY/$ECR_REPO:$TAG
           docker push $REGISTRY/$ECR_REPO:latest
+
+      - name: ECS 갱신 (태스크 2개 + 새 이미지)
+        run: |
+          aws ecs update-service \
+            --cluster $ECS_CLUSTER \
+            --service $ECS_SERVICE \
+            --desired-count 2 \
+            --force-new-deployment
+          aws ecs wait services-stable --cluster $ECS_CLUSTER --services $ECS_SERVICE
