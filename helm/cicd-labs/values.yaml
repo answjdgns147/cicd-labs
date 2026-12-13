@@ -3,7 +3,7 @@ replicaCount: 5
 image:
   repository: ghcr.io/answjdgns147/cicd-labs
   # 비워두면 Chart.yaml의 appVersion 사용
-  tag: "89aa0b7fd1cb6ceaeeec59dc59fa4aa28ed1e63b"
+  tag: "b33b9756e6c7a62b486ce0a9077a92148c7db504"
   # :latest 태그는 기본값이 Always지만 명시해 둠
   pullPolicy: Always
 
